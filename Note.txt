@@ -1,0 +1,14 @@
+1.
+>>pip install fastapi uvicorn "tritonclient[http]" pillow numpy python-multipart
+2. Create api_server.py
+
+3.Start the API server
+>>uvicorn api_server:app --host 0.0.0.0 --port 9000
+
+4. Try sending an image for inference to the API server
+>> curl -X POST http://localhost:9000/predict \
+-F "file=@test_image.jpg"
+
+The expected output
+{"filename":"image1.jpg","prediction":"bird","scores":[[0.4697169363498688,-6.465198993682861,3.037853956222534,0.4797952175140381,1.1991088390350342,-2.0459742546081543,2.5751113891601562,-1.6335012912750244,-5.569483757019043,-4.59384822845459]]}
+
